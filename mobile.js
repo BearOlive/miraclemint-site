@@ -53,3 +53,20 @@
   new MutationObserver(setup).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', setup);
 })();
+
+// MiracleMint phone action bar: "Check my eligibility" + call, after the first screen, hidden near the page's own final call to action.
+(function () {
+  if (!/miraclemint|:8801/.test(location.host) || /^\/eligibility\//.test(location.pathname)) return;
+  function add() {
+    if (document.querySelector('.mm-actionbar') || !document.querySelector('#app header')) return;
+    var b = document.createElement('div'); b.className = 'mm-actionbar';
+    b.innerHTML = '<a class="go" href="/eligibility/">Check my eligibility →</a><a class="ph" href="tel:0485044477" aria-label="Call MiracleMint">☎</a>';
+    document.body.appendChild(b);
+    function tick() {
+      var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+      b.classList.toggle('on', y > window.innerHeight * 0.8 && y < h - 900);
+    }
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  }
+  new MutationObserver(add).observe(document.documentElement, { childList: true, subtree: true });
+})();

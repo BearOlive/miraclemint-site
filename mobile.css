@@ -258,3 +258,32 @@ html, body { overflow-x: clip; }
   /* partner wall on the home page: two per row */
   #app section[data-partners] div[style*="repeat(7"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
+@media (max-width: 820px) {
+  /* home hero on phones: headline, one line, then the calculator and its button, all on the first screen */
+  #app .hero-copy { display: contents !important; }
+  #app .hero-h1 { order: 1; font-size: 36px !important; line-height: 1.05 !important; }
+  #app .hero-sub { order: 2; font-size: 16px !important; line-height: 1.5 !important; margin-top: -14px !important; }
+  #app .hero-art { order: 3; }
+  #app .hero-trust { order: 4; }
+  #app section:has(.hero-copy) > div { padding-top: 22px !important; padding-bottom: 32px !important; gap: 22px !important; }
+  #app section:has(.hero-copy) > div > div[style*="grid"] { gap: 20px !important; padding-top: 18px !important; padding-bottom: 28px !important; }
+  #app .hero-art [style*="right: 24px; bottom: 0; width: 300px"] { padding: 16px !important; gap: 10px !important; box-shadow: 0 18px 40px -26px rgba(16,16,16,.45) !important; }
+  #app .hero-art [style*="right: 24px; bottom: 0; width: 300px"] [style*="font-size: 30px"] { font-size: 26px !important; }
+  #app .hero-trust img { width: 32px !important; height: 32px !important; }
+  /* sticky side columns (FAQ intro and the like) stay put on phones, so nothing slides over the answers */
+  #app [style*="position: sticky"]:not(header):not(header *) { position: static !important; }
+  /* founder band */
+  #app .founder-band a { flex: 1 1 auto; text-align: center; }
+}
+/* phone action bar: once you scroll past the hero, the next step is always one tap away */
+.mm-actionbar { display: none; }
+@media (max-width: 820px) {
+  .mm-actionbar { display: flex; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; padding: 8px; border-radius: 18px; background: rgba(255,255,255,.96);
+                  box-shadow: 0 16px 40px -14px rgba(16,16,16,.45); border: 1px solid #EEEAE2; transform: translateY(140%); transition: transform .25s ease; font-family: Inter, system-ui, sans-serif; }
+  .mm-actionbar.on { transform: translateY(0); }
+  .mm-actionbar a { display: flex; align-items: center; justify-content: center; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; min-height: 48px; }
+  .mm-actionbar a.go { flex: 1; background: #F5845D; color: #101010; }
+  .mm-actionbar a.ph { width: 52px; background: #425F4F; color: #fff; font-size: 20px; }
+  body:has(.mm-actionbar.on) #app { padding-bottom: 76px; }
+}
+@media (max-width: 1100px) { .mm-row.open .mm-fold > a[href="/login/"] { order: 4; font-size: 14.5px !important; } }

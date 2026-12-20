@@ -1,0 +1,43 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in · MiracleMint</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101010;--sub:#5F5D57;--gr:#425F4F;--or:#F5845D;--or2:#E2683F;--cr:#F7F4EE;--ln:#E8E2D7}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cr);letter-spacing:-.01em;min-height:100vh;display:flex;flex-direction:column}
+.acc{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;color:var(--or2)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1120px;width:100%;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:600;font-size:19px;letter-spacing:-.03em}.logo img{width:24px;height:28px;object-fit:contain}
+.tag{padding:3px 9px;border-radius:99px;background:var(--or2);color:#fff;font-size:11.5px;font-weight:700}
+header a.back{font-size:14px;color:var(--sub);text-decoration:none}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:460px;background:#fff;border-radius:26px;padding:30px;box-shadow:0 30px 60px -42px rgba(16,16,16,.35);display:flex;flex-direction:column;gap:18px}
+h1{margin:0;font-size:34px;line-height:1.08;letter-spacing:-.035em;font-weight:600}
+p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}
+.switch{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F1ECE2}
+.switch button{flex:1;border:0;background:transparent;padding:12px;border-radius:11px;font:inherit;font-size:15.5px;font-weight:600;color:var(--sub);cursor:pointer}
+.switch button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,16,16,.1)}
+.panel{display:none;flex-direction:column;gap:14px}.panel.on{display:flex}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.list li{display:flex;gap:10px;font-size:15px}.list li:before{content:"✓";color:var(--or2);font-weight:700}
+.btn{display:flex;justify-content:center;align-items:center;padding:16px 20px;border-radius:14px;background:var(--gr);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.small{font-size:13px;color:var(--sub);line-height:1.5}.small a{color:var(--gr);font-weight:600}
+</style></head><body>
+<header><a class="logo" href="/"><img src="/favicon.png" alt="">MiracleMint <span class="tag">R&amp;D Grant</span></a><a class="back" href="/">← Back to the site</a></header>
+<main><div class="card">
+<h1>Welcome <span class="acc">back.</span></h1>
+<div class="switch" role="tablist" aria-label="Who are you?"><button role="tab" id="t-client" aria-selected="true">Client</button><button role="tab" id="t-partner" aria-selected="false">Partner</button></div>
+<div class="panel on" id="p-client" role="tabpanel"><p>Your claims, documents and messages with your MiracleMint team.</p>
+<ul class="list"><li>Where your claim is up to</li><li>Upload documents securely</li><li>Your refund and invoices</li></ul>
+<a class="btn" id="go-client" href="/eligibility/?go=book">Log in to the client portal →</a>
+<span class="small">Not a client yet? <a href="/eligibility/">Check your eligibility</a> in two minutes.</span></div>
+<div class="panel" id="p-partner" role="tabpanel"><p>Your referrals, their progress and what you’ve earned.</p>
+<ul class="list"><li>Refer a client in one step</li><li>Track every referral</li><li>Your partner payments</li></ul>
+<a class="btn" id="go-partner" href="/partners/">Log in to the partner portal →</a>
+<span class="small">Not a partner yet? <a href="/partners/">Become a partner</a>, or talk to Rich Latimer.</span></div>
+<span class="small" style="border-top:1px solid var(--ln);padding-top:14px">Trouble logging in? Call <a href="tel:0485044477">0485 044 477</a>.</span>
+</div></main>
+<script>
+const tabs={client:['t-client','p-client'],partner:['t-partner','p-partner']};
+function pick(k){for(const[n,[t,p]] of Object.entries(tabs)){document.getElementById(t).setAttribute('aria-selected',n===k);document.getElementById(p).classList.toggle('on',n===k)}try{history.replaceState(null,'','#'+k)}catch(e){}}
+document.getElementById('t-client').onclick=()=>pick('client');document.getElementById('t-partner').onclick=()=>pick('partner');
+if(location.hash==='#partner'||location.hash==='#partner-login')pick('partner');
+</script></body></html>
