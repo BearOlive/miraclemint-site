@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Preview: not for indexing yet. At launch: Allow: / and add the sitemap.

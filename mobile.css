@@ -1,0 +1,52 @@
+/* Phone layer for pages designed at desktop width. Everything here only applies below 820px. */
+@media (max-width: 820px) {
+  html, body { overflow-x: hidden; }
+  #app * { max-width: 100%; box-sizing: border-box; }
+  #app img { height: auto; }
+  #app [style*="height:"] > img, #app img[style*="object-fit: cover"] { height: 100%; }
+
+  /* grids become one column; small tile grids become two */
+  #app [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+  #app [style*="grid-template-columns: repeat(4"], #app [style*="grid-template-columns: repeat(5"],
+  #app [style*="grid-template-columns: repeat(6"], #app [style*="grid-template-columns: repeat(7"],
+  #app [style*="grid-template-columns: repeat(8"] { grid-template-columns: 1fr 1fr !important; }
+
+  /* rows that lay out big blocks side by side wrap */
+  #app [style*="justify-content: space-between"] { flex-wrap: wrap; }
+  #app [style*="display: flex"][style*="gap: 4"], #app [style*="display: flex"][style*="gap: 5"],
+  #app [style*="display: flex"][style*="gap: 6"] { flex-wrap: wrap; }
+  #app [style*="display: flex"] > [style*="width: 5"], #app [style*="display: flex"] > [style*="width: 6"],
+  #app [style*="display: flex"] > [style*="flex: 1"] { min-width: 0; }
+  #app [style*="white-space: nowrap"]:not(a):not(span) { white-space: normal !important; }
+
+  /* type scale */
+  #app h1 { font-size: clamp(38px, 11vw, 48px) !important; line-height: 1.04 !important; }
+  #app h2 { font-size: clamp(28px, 8vw, 36px) !important; line-height: 1.1 !important; }
+  #app h3 { font-size: 22px !important; }
+  #app p { font-size: 17px !important; }
+  #app [style*="font-size: 9"], #app [style*="font-size: 8"], #app [style*="font-size: 7"], #app [style*="font-size: 6"] { font-size: 40px !important; line-height: 1.05 !important; }
+  #app [style*="font-size: 5"]:not(span[style*="font-size: 5."]) { font-size: 34px !important; }
+
+  /* spacing */
+  #app section > div, #app footer > div, #app [style*="max-width: 1"][style*="margin: 0 auto"] { padding-left: 20px !important; padding-right: 20px !important; }
+  #app section > div[style*="padding: 1"], #app section > div[style*="padding: 9"], #app section > div[style*="padding: 8"] { padding-top: 56px !important; padding-bottom: 56px !important; }
+  #app [style*="padding: 4"][style*="border-radius"], #app [style*="padding: 5"][style*="border-radius"] { padding: 24px !important; }
+  #app [style*="min-height"]:not(section) { min-height: 0 !important; }
+  #app [style*="aspect-ratio"] { width: 100%; }
+  #app [style*="position: absolute"][style*="right: -"], #app [style*="position: absolute"][style*="left: -"] { display: none; }
+
+  /* top navigation: links hide behind a menu button */
+  #app nav { flex-wrap: wrap !important; padding: 10px 16px !important; }
+  #app nav > div, #app nav > ul { display: none !important; }
+  #app nav.open > div, #app nav.open > ul { display: flex !important; flex-direction: column !important; align-items: flex-start !important; width: 100%; gap: 4px !important; padding: 10px 0; }
+  #app nav.open details > div, #app nav.open .dd > div { position: static !important; box-shadow: none !important; width: 100% !important; }
+  #app nav > a:last-child, #app nav > div:last-child > a:last-child { font-size: 14px !important; padding: 10px 14px !important; }
+  .mm-burger { display: inline-flex !important; }
+  /* the thin ecosystem / division bar scrolls sideways */
+  #app [style*="font-size: 12px"][style*="letter-spacing"] { white-space: nowrap; }
+  #app > div > div:first-child [style*="max-width: 1360px"], #app [style*="THE ECOSYSTEM"] { overflow-x: auto; flex-wrap: nowrap !important; }
+}
+.mm-burger { display: none; position: fixed; top: 12px; right: 12px; z-index: 50; width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(0,0,0,.12);
+  background: rgba(255,255,255,.95); align-items: center; justify-content: center; font: 600 20px Inter, system-ui, sans-serif; color: #14201A; cursor: pointer; }
+
+@media (max-width: 820px) { .mm-scrollbar { overflow-x: auto !important; flex-wrap: nowrap !important; padding-right: 64px !important; } .mm-scrollbar > * { flex: 0 0 auto; white-space: nowrap !important; } .mm-scrollbar a { display: inline-flex !important; gap: 4px; } }
