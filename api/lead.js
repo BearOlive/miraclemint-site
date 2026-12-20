@@ -17,6 +17,10 @@ const LABELS = {
   'ad-form': 'Google Ads landing page',
   'opt-in': 'Guide download',
   booking: 'Call booked in GHL',
+  chat: 'Chat: call-back request',
+  partner: 'Partner application',
+  newsletter: 'Newsletter signup',
+  reminder: 'Key-dates reminder signup',
   test: 'Test lead',
 };
 
@@ -64,7 +68,7 @@ function slackMessage(L, ch) {
     // quiz results only when the visitor actually answered the eligibility questions
     ...(quizDone(L) ? [['Verdict', L.verdict], ['Est. offset', L.offset ? '$' + Number(L.offset).toLocaleString('en-AU') : ''],
       ['Turnover', L.turnover], ['Industry', L.industry]] : []), ['Building', L.building], ['Best time', L.whenToCall],
-    ['Message', L.message], ['Campaign', [L.utm_campaign, L.utm_term].filter(Boolean).join(' / ')],
+    ['Download', L.resource], ['Details', L.details], ['Message', L.message], ['Campaign', [L.utm_campaign, L.utm_term].filter(Boolean).join(' / ')],
     ['Page', L.page],
   ].filter(([, v]) => v);
   const icon = L.type === 'booking' ? ':calendar:' : L.type === 'test' ? ':test_tube:' : ':rotating_light:';
@@ -97,7 +101,12 @@ async function toGhl(L) {
   return r.ok ? 'ok' : `error ${r.status}`;
 }
 
+const ALLOWED = /^https:\/\/(go\.|www\.)?miraclemint\.com\.au$|^https:\/\/miraclemint-[a-z0-9-]+\.vercel\.app$/;
+
 export default async function handler(req, res) {
+  const origin = req.headers.origin || '';
+  if (ALLOWED.test(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type'); res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS'); }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'POST only' });
   const url = new URL(req.url, 'https://x');
   let b = await readBody(req);
