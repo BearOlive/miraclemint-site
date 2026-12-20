@@ -6,10 +6,10 @@
   #app [style*="height:"] > img, #app img[style*="object-fit: cover"] { height: 100%; }
 
   /* grids become one column; small tile grids become two */
-  #app [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
-  #app [style*="grid-template-columns: repeat(4"], #app [style*="grid-template-columns: repeat(5"],
-  #app [style*="grid-template-columns: repeat(6"], #app [style*="grid-template-columns: repeat(7"],
-  #app [style*="grid-template-columns: repeat(8"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #app [style*="grid-template-columns"]:not(.mm-wide *) { grid-template-columns: minmax(0, 1fr) !important; }
+  #app [style*="grid-template-columns: repeat(4"]:not(.mm-wide *), #app [style*="grid-template-columns: repeat(5"]:not(.mm-wide *),
+  #app [style*="grid-template-columns: repeat(6"]:not(.mm-wide *), #app [style*="grid-template-columns: repeat(7"]:not(.mm-wide *),
+  #app [style*="grid-template-columns: repeat(8"]:not(.mm-wide *) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 
   /* rows that lay out big blocks side by side wrap */
   #app [style*="justify-content: space-between"] { flex-wrap: wrap; }
@@ -79,3 +79,10 @@
   #app section [style*="white-space: nowrap"] { white-space: normal !important; }
 }
 @media (max-width: 820px) { #app h1, #app h2, #app h1 *, #app h2 * { white-space: normal !important; overflow-wrap: anywhere; } }
+
+@media (max-width: 820px) {
+  #app .mm-wide { overflow-x: auto !important; -webkit-overflow-scrolling: touch; padding: 20px !important; }
+  #app .mm-wide > * { min-width: 760px; }
+  #app .mm-wide * { max-width: none; }
+  #app .mm-swipe { display: block !important; }
+}
