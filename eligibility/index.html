@@ -114,7 +114,7 @@ function render(){const s=S.step;
  if(s==='gate'){m.innerHTML=`<div class="grid"><div class="card"><span class="kick">Your result is ready</span><h2>${S.name?esc(S.name)+', where':'Where'} should we send your estimate?</h2>
   <div class="tile"><span class="small" style="font-weight:700;letter-spacing:.1em">${b.label.toUpperCase()}</span><span class="big blur">${fmt(b.hi)}</span><span class="verdict blur" style="background:${v[1]};color:#fff">${v[0]}</span></div>
   <input id="e" type="email" placeholder="Work email" value="${esc(S.email)}" autocomplete="email"><input id="p" type="tel" placeholder="Mobile" value="${esc(S.phone)}" autocomplete="tel"><input id="c" placeholder="Company name" value="${esc(S.company)}" autocomplete="organization">
-  <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input id="ok" type="checkbox" style="width:auto;margin-top:2px"> I agree to the privacy policy, and to MiracleMint contacting me about my R&amp;D claim. No spam, unsubscribe any time.</label>
+  <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input id="ok" type="checkbox" style="width:auto;margin-top:2px"> I agree to the <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>, and to MiracleMint contacting me about my R&amp;D claim. No spam, unsubscribe any time.</label>
   <span class="err" id="er"></span><button class="btn or" id="b">Show my result →</button><div class="nav"><button id="bk">← Back</button><span class="small">We never share your details.</span></div></div>${side()}</div>`;
   document.getElementById('bk').onclick=()=>go(Q.length+1);
   document.getElementById('b').onclick=()=>{const $=i=>document.getElementById(i),e=$('e').value.trim(),p=$('p').value.trim(),c=$('c').value.trim(),bad=[];['e','p','c'].forEach(i=>$(i).style.borderColor='');
@@ -145,7 +145,7 @@ function render(){const s=S.step;
   <label class="l">Mobile<input id="p" type="tel" value="${esc(S.phone)}" autocomplete="tel"></label><label class="l">Company<input id="c" value="${esc(S.company)}" autocomplete="organization"></label>
   <label class="l">What are you building or improving?<textarea id="w" placeholder="A sentence or two is plenty">${esc(S.building||'')}</textarea></label>
   <span style="font-size:13.5px;font-weight:600">Best time for a call</span><div class="chips">${times.map(t=>`<button class="chip ${S.when===t?'on':''}">${t}</button>`).join('')}</div>
-  <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input id="ok" type="checkbox" style="width:auto;margin-top:2px" ${S.email?'checked':''}> I agree to the privacy policy, and to MiracleMint contacting me about my R&amp;D claim.</label>
+  <label class="small" style="display:flex;gap:10px;align-items:flex-start"><input id="ok" type="checkbox" style="width:auto;margin-top:2px" ${S.email?'checked':''}> I agree to the <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>, and to MiracleMint contacting me about my R&amp;D claim.</label>
   <span class="err" id="er"></span><button class="btn or" id="b">Request my call →</button><div class="nav"><button id="bk">← Back</button><span class="small">We reply within one business day.</span></div></div>${side()}</div>`;
   m.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.when=b.textContent;m.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));save()});
   document.getElementById('bk').onclick=()=>go(S.email?'result':'start');

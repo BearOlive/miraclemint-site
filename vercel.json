@@ -11,5 +11,137 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/cookies-policy",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/r-and-d-tax-incentive",
+      "destination": "/rd-tax-incentive/",
+      "permanent": true
+    },
+    {
+      "source": "/customer-stories",
+      "destination": "/success-stories/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/book",
+      "destination": "/eligibility/?go=book",
+      "permanent": true
+    },
+    {
+      "source": "/claim-r-d-expenditure",
+      "destination": "/eligibility/",
+      "permanent": true
+    },
+    {
+      "source": "/tax",
+      "destination": "/accounting/",
+      "permanent": true
+    },
+    {
+      "source": "/bookkeeping",
+      "destination": "/accounting/",
+      "permanent": true
+    },
+    {
+      "source": "/cfo-as-a-service",
+      "destination": "/profit/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/founders-guide",
+      "destination": "/resources/rd-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/record-keeping",
+      "destination": "/resources/experiment-log/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/tax-compliance-calendar",
+      "destination": "/rd-tax-incentive/key-dates/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/solution-guide",
+      "destination": "/solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-mavadors-secured-144-000-in-r-d-offsets-through-seamless-collaboration",
+      "destination": "/success-stories/mavadoors/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-advvy-secured-61-000-in-r-d-offsets-while-building-a-trusted-partnership-for-growth",
+      "destination": "/success-stories/advvy/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-caresquare-turned-r-d-into-37-000-of-cashflow-to-grow-its-ai-healthtech-venture",
+      "destination": "/success-stories/caresquare/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-impact-driven-fintech-startup-lend4good-unlocks-65-000-r-d-refund-to-accelerate-growth",
+      "destination": "/success-stories/lendforgood/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/why-tagspace-left-deloitte-for-miraclemint-to-secure-115-000-in-r-d-offsets-and-a-95-000-loan-advance",
+      "destination": "/success-stories/tagspace/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-truth-and-dare-funded-their-mental-health-app-with-163k-in-r-d-offsets",
+      "destination": "/success-stories/truth-and-dare/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-eux-digital-maximised-43-5-r-d-returns-secured-refunds-for-3-years",
+      "destination": "/success-stories/eux-digital/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-microtech-solutions-reduced-r-d-tax-administration-from-weeks-to-hours",
+      "destination": "/success-stories/microtech/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-agri-tech-hivekeepers-claimed-100-000-in-r-d-expenditure-while-saving-invaluable-founder-time",
+      "destination": "/success-stories/hivekeepers/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/how-continuum-labs-discovered-40-000-in-r-d-tax-incentive-tax-benefits",
+      "destination": "/success-stories/continuum-labs/",
+      "permanent": true
+    },
+    {
+      "source": "/case-study/:slug",
+      "destination": "/success-stories/",
+      "permanent": true
+    }
   ]
 }
