@@ -146,3 +146,8 @@
   #app form > button.btn, #app form > a.btn { flex: 1 1 100% !important; justify-content: center !important; }
   #app form input[type="email"] { background: rgba(20,18,14,0.55) !important; min-height: 50px; }
 }
+@media (max-width: 820px) {
+  /* links inside an opened dropdown (Beyond R&D, Log in…): dot, then text, left aligned */
+  .mm-row.open .mm-fold details > div a, .mm-row.open .mm-fold .dd > .ddm a, .mm-row.open details > div a { justify-content: flex-start !important; gap: 12px !important; text-align: left !important; }
+  .mm-row.open details > div a > span, .mm-row.open .dd > .ddm a > span { text-align: left !important; align-items: flex-start !important; }
+}
