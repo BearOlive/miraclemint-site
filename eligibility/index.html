@@ -84,7 +84,7 @@ function render(){const s=S.step;
   <h1>Are you owed R&amp;D cash? <span class="acc">Find out, and roughly how much.</span></h1>
   <p>Eight quick questions. You’ll see if your work looks eligible, an estimate of your claim, and your deadline. Then, if you like, a specialist confirms it on a free 20-minute call.</p>
   <div class="trust"><span>✓ Eligibility read</span><span>✓ Claim estimate</span><span>✓ Your deadline</span></div>
-  <label class="l">What’s your first name?<input id="n" placeholder="First name" value="${esc(S.name)}" autocomplete="given-name"></label>
+  ${S.hint?`<div class="tile" style="background:#FFF3EE"><span class="small" style="font-weight:700;letter-spacing:.1em">FROM THE CALCULATOR</span><strong style="font-size:22px">About ${fmt(S.hint*(S.to===1?.085:.435))}${S.to===1?' or more':''} back on ${fmt(S.hint)} of R&amp;D</strong><span class="small" style="font-size:14px">Now let’s check your work qualifies, and lock in the number.</span></div>`:''}<label class="l">What’s your first name?<input id="n" placeholder="First name" value="${esc(S.name)}" autocomplete="given-name"></label>
   <button class="btn or" id="b">Start my check →</button>
   <span class="small">Rather just talk? <a href="#" id="bk" style="color:var(--gr);font-weight:600">Book a free call</a> or ring <a href="${D.tel}" style="color:var(--gr);font-weight:600">${D.phone}</a>.</span></div>${side()}</div>`;
   const n=document.getElementById('n');document.getElementById('b').onclick=()=>{S.name=n.value.trim();go(0)};n.onkeydown=e=>{if(e.key==='Enter')document.getElementById('b').click()};
@@ -104,10 +104,10 @@ function render(){const s=S.step;
   document.getElementById('bk').onclick=()=>go(Q.length-1);return}
  if(s===Q.length+1){const z=S.sz;const sl=(k,lab,min,max,step,f)=>`<div class="sl"><div class="top"><span>${lab}</span><b id="v_${k}">${f(z[k])}</b></div><input type="range" id="r_${k}" min="${min}" max="${max}" step="${step}" value="${z[k]}"></div>`;
   m.innerHTML=`<div class="grid"><div class="card">${head(s,'SIZE YOUR CLAIM')}<h2>Roughly, who works on it?</h2><p style="font-size:15px">Best guesses are fine. Staff time is usually most of a claim.</p>
-  ${sl('people','People working on R&D',1,40,1,v=>v+(v>1?' people':' person'))}${sl('salary','Their average salary',50000,250000,5000,fmt)}${sl('time','Share of their time on R&D',10,100,5,v=>v+'%')}${sl('other','Contractors, materials, cloud, prototypes this year',0,1500000,10000,fmt)}
+  ${S.hint?`<div class="tile" style="background:#FFF3EE"><span class="small" style="font-size:14px">We’ve started from your calculator figure of <strong>${fmt(S.hint)}</strong>. Split it into people and other costs if you can: it makes the estimate sharper.</span></div>`:''}${sl('people','People working on R&D',0,40,1,v=>v+(v===1?' person':' people'))}${sl('salary','Their average salary',50000,250000,5000,fmt)}${sl('time','Share of their time on R&D',10,100,5,v=>v+'%')}${sl('other','Contractors, materials, cloud, prototypes this year',0,1500000,10000,fmt)}
   <div class="tile"><span class="small" style="font-weight:700;letter-spacing:.1em">ESTIMATED ELIGIBLE SPEND</span><span style="font-size:32px;font-weight:600;letter-spacing:-.03em;color:var(--gr)" id="sp">${fmt(spend())}</span><span class="small">Salaries include about 15% on-costs (super and so on).</span></div>
   <button class="btn or" id="nx">See my result →</button><div class="nav"><button id="bk">← Back</button><span></span></div></div>${side()}</div>`;
-  const F={people:v=>v+(v>1?' people':' person'),salary:fmt,time:v=>v+'%',other:fmt};
+  const F={people:v=>v+(v===1?' person':' people'),salary:fmt,time:v=>v+'%',other:fmt};
   Object.keys(F).forEach(k=>{const r=document.getElementById('r_'+k);r.oninput=()=>{S.sz[k]=+r.value;document.getElementById('v_'+k).textContent=F[k](+r.value);document.getElementById('sp').textContent=fmt(spend());save()}});
   document.getElementById('nx').onclick=()=>go('gate');document.getElementById('bk').onclick=()=>go(Q.length);return}
  const v=verdict(),b=benefit(),dl=deadline();
@@ -157,6 +157,7 @@ function render(){const s=S.step;
   <p>A specialist will contact you within one business day to lock in your call${S.when&&S.when!=='Any time'?' ('+esc(S.when.toLowerCase())+')':''}. Can’t wait? Call us on <a href="${D.tel}" style="color:var(--gr);font-weight:600">${D.phone}</a>.</p>
   <a class="btn ghost" href="/success-stories/">Read real claims while you wait</a></div>`;return}
  S.step='start';render()}
-if(new URLSearchParams(location.search).get('go')==='book'&&S.step!=='done')S.step='book';
+{const U=new URLSearchParams(location.search);if(U.get('go')==='book'&&S.step!=='done')S.step='book';
+ if(U.get('spend')){const sp=Math.max(0,Math.min(5000000,+U.get('spend')||0));S.hint=sp;S.sz={people:0,salary:120000,time:50,other:sp};S.to=+U.get('to')===1?1:0;S.a={};S.step='start';save();history.replaceState(null,'',location.pathname)}}
 render();
 </script></body></html>
