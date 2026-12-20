@@ -1,7 +1,7 @@
 // Phone layer: one tidy top bar on every page.
 // The logo stays, everything else in the top row folds behind a menu button that sits inside the bar.
 (function () {
-  var MQ = window.matchMedia('(max-width: 820px)');
+  var MQ = window.matchMedia('(max-width: 1100px)');
 
   function tagBars() {
     document.querySelectorAll('#app span').forEach(function (s) {
