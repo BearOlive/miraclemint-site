@@ -41,11 +41,12 @@ input[type=range]{padding:0;border:0;accent-color:var(--or2);height:28px}
 .list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}.list li{display:flex;gap:10px;font-size:15.5px;line-height:1.5}.list li:before{content:"✓";color:var(--or2);font-weight:700}
 .err{color:#C8553D;font-size:13.5px;display:none}
 @media(max-width:860px){.grid{grid-template-columns:1fr}h1{font-size:38px}.big{font-size:52px}.side{position:static}header .ph span{display:none}}
-</style></head><body>
+</style><script src="/tracking.js"></script>
+</head><body>
 <header><a class="logo" href="/"><img src="/img/c4e15afc9a3101b6724fff1425509cf2.png" alt="">MiracleMint <span class="tag">R&amp;D Grant</span></a><a class="ph" href="tel:0485044477">☎ <span>Talk to a specialist </span>0485 044 477</a></header>
 <main class="wrap" id="m"></main>
 <script>
-const D={"webhook": "https://script.google.com/macros/s/AKfycbws8eE7khS4VTwqUyRXKPCW8_xZNlImhsAAE4GMrYCTilfI2t_W0ZHAH5P-8j8liLGAuQ/exec", "phone": "0485 044 477", "tel": "tel:0485044477"};
+const D={"webhook": "/api/lead/", "phone": "0485 044 477", "tel": "tel:0485044477"};
 const m=document.getElementById('m');
 const S=(()=>{try{return JSON.parse(localStorage.getItem('rdc'))}catch(e){return null}})()||{step:'start',a:{},sz:{people:3,salary:120000,time:50,other:50000},name:'',email:'',phone:'',company:'',ind:'',to:''};
 const save=()=>{try{localStorage.setItem('rdc',JSON.stringify(S))}catch(e){}};
@@ -74,7 +75,7 @@ function benefit(){const s=spend();if(S.to===1)return{lo:s*.085,hi:s*.165,label:
  return{lo:s*.435,hi:s*.435,label:'Estimated R&D offset',note:'Under $20M turnover the offset is 43.5% of eligible spend, and it’s refundable: cash back even if you made a loss.'+(S.to===2?' We’ve assumed under $20M.':'')}}
 function deadline(){const d=new Date(),y=d.getFullYear(),mo=d.getMonth();const fyEnd=mo>=6?y+1:y;const prevDue=new Date(fyEnd,3,30);
  return{open:d<=prevDue,prevFY:'FY'+String(fyEnd-1).slice(2),prevDue:'30 April '+fyEnd,curFY:'FY'+String(fyEnd).slice(2),curDue:'30 April '+(fyEnd+1)}}
-function post(type,extra){if(!D.webhook)return;const v=verdict(),b=benefit();const body=JSON.stringify(Object.assign({k:'mm-rd-2027',type,name:S.name,email:S.email,phone:S.phone,company:S.company,consent:true,verdict:v[0],spend:Math.round(spend()),offset:Math.round(b.hi),turnover:(TO[S.to]||[''])[0],industry:S.ind,answers:Q.map(q=>q[0]+': '+((q[2][S.a[q[0]]]||[''])[0])).join(' | ')+' | team '+S.sz.people+' × '+S.sz.salary+' × '+S.sz.time+'% + '+S.sz.other,page:location.href},extra||{}));
+function post(type,extra){if(!D.webhook)return;const v=verdict(),b=benefit();const body=JSON.stringify(Object.assign({k:'mm-rd-2027',type,},window.mmAttr||{},{name:S.name,email:S.email,phone:S.phone,company:S.company,consent:true,verdict:v[0],spend:Math.round(spend()),offset:Math.round(b.hi),turnover:(TO[S.to]||[''])[0],industry:S.ind,answers:Q.map(q=>q[0]+': '+((q[2][S.a[q[0]]]||[''])[0])).join(' | ')+' | team '+S.sz.people+' × '+S.sz.salary+' × '+S.sz.time+'% + '+S.sz.other,page:location.href},extra||{}));(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',lead_type:type,lead_page:location.pathname});
  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(D.webhook,new Blob([body],{type:'text/plain'}))))fetch(D.webhook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
 const side=()=>`<aside class="side"><span class="kick" style="color:#FBC9A6">Why MiracleMint</span><h2 style="color:#fff">R&amp;D is all we do. <span class="acc" style="color:#FBC9A6">Start to finish.</span></h2>
  <div class="stat"><b>~250</b><span>Australian founders helped with R&amp;D</span></div><div class="stat"><b>~80%</b><span>of clients have cash within 60 days of starting</span></div><div class="stat"><b>43.5%</b><span>back per eligible dollar, under $20M turnover</span></div>
