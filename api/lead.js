@@ -54,13 +54,16 @@ function fromGhl(b) {
   };
 }
 
+const quizDone = L => L.type === 'check' || /:\s*[^|\s]/.test((L.answers || '').split('| team')[0]);
+
 function slackMessage(L, ch) {
   const label = `${LABELS[L.type] || L.type || 'Website lead'}`;
   const rows = [
     ['Name', L.name], ['Phone', L.phone], ['Email', L.email], ['Company', L.company],
-    ['When', L.when], ['Calendar', L.calendar], ['Verdict', L.verdict],
-    ['Est. offset', L.offset ? '$' + Number(L.offset).toLocaleString('en-AU') : ''],
-    ['Turnover', L.turnover], ['Industry', L.industry], ['Building', L.building], ['Best time', L.whenToCall],
+    ['When', L.when], ['Calendar', L.calendar],
+    // quiz results only when the visitor actually answered the eligibility questions
+    ...(quizDone(L) ? [['Verdict', L.verdict], ['Est. offset', L.offset ? '$' + Number(L.offset).toLocaleString('en-AU') : ''],
+      ['Turnover', L.turnover], ['Industry', L.industry]] : []), ['Building', L.building], ['Best time', L.whenToCall],
     ['Message', L.message], ['Campaign', [L.utm_campaign, L.utm_term].filter(Boolean).join(' / ')],
     ['Page', L.page],
   ].filter(([, v]) => v);
