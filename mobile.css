@@ -93,7 +93,7 @@
   /* sideways-scrolling logo/industry strips keep their full width so they keep moving */
   #app .marquee, #app .marquee * { max-width: none !important; }
   /* hero buttons: full width, stacked, same size */
-  #app section [style*="flex-wrap: wrap"] > a.btn { flex: 1 1 100% !important; justify-content: center !important; text-align: center; }
+  #app section [style*="flex-wrap: wrap"]:not([style*="flex-direction: column"]) > a.btn { flex: 1 1 100% !important; justify-content: center !important; text-align: center; }
   /* the hero calculator card fills the column */
   #app [style*="right: 24px; bottom: 0; width: 300px"] { width: 100% !important; }
   /* big serif titles laid over photos */
@@ -128,9 +128,21 @@
   #app .bo-hero > div[style*="padding: 128px"] { padding-top: 8px !important; padding-bottom: 48px !important; }
   /* button pairs stack full width in every section */
   #app section div[style*="display: flex"]:has(> a.btn) { flex-wrap: wrap !important; }
-  #app section div[style*="display: flex"] > a.btn { flex: 1 1 100% !important; justify-content: center !important; text-align: center; }
+  #app section div[style*="display: flex"]:not([style*="flex-direction: column"]) > a.btn { flex: 1 1 100% !important; justify-content: center !important; text-align: center; }
 }
 @media (max-width: 820px) {
   #app section div[style*="min-width: 260px"] { min-width: 0 !important; width: 100% !important; }
   #app section div[style*="flex-direction: column"] > a.btn { align-self: stretch !important; justify-content: center !important; }
+}
+
+@media (max-width: 820px) {
+  #app section div[style*="flex-direction: column"] > a.btn { flex: none !important; }
+  /* a lock overlay keeps its button a normal size */
+  #app div[style*="position: absolute; inset: 0"][style*="align-items: center"] > a.btn { align-self: center !important; }
+  /* button pairs that aren't marked as buttons still wrap */
+  #app section div[style*="display: flex"]:has(> a[style*="border-radius: 99"]) { flex-wrap: wrap !important; }
+}
+@media (max-width: 820px) {
+  #app form > button.btn, #app form > a.btn { flex: 1 1 100% !important; justify-content: center !important; }
+  #app form input[type="email"] { background: rgba(20,18,14,0.55) !important; min-height: 50px; }
 }
