@@ -1,0 +1,17 @@
+# MiracleMint
+
+> Australian R&D Tax Incentive specialists: a registered tax agent (TPB 26262560) with a Big Four-trained R&D team. We find what qualifies, build the claim and get up to 43.5% of eligible R&D spend back for companies under $20M turnover. Founder HQ Byron Bay NSW; R&D team in South Yarra, Melbourne. Most clients have their cash within about 60 days of starting.
+
+## Key pages
+
+- [Home](https://miraclemint-web-miracle-mint.vercel.app/)
+- [R&D check: eligibility, claim estimate and deadlines in 2 minutes](https://miraclemint-web-miracle-mint.vercel.app/eligibility/)
+- [The R&D Tax Incentive explained](https://miraclemint-web-miracle-mint.vercel.app/rd-tax-incentive/)
+- [How a claim works, step by step](https://miraclemint-web-miracle-mint.vercel.app/how-it-works/)
+- [Fees: success fee and fixed fee](https://miraclemint-web-miracle-mint.vercel.app/pricing/)
+- [117 answers on the R&D Tax Incentive](https://miraclemint-web-miracle-mint.vercel.app/faq/)
+- [Real claims, by industry](https://miraclemint-web-miracle-mint.vercel.app/success-stories/)
+- [Services across the R&D year](https://miraclemint-web-miracle-mint.vercel.app/solutions/)
+- [Who we are and the team](https://miraclemint-web-miracle-mint.vercel.app/about/)
+- [Guides and templates](https://miraclemint-web-miracle-mint.vercel.app/resources/)
+- [For accountants and agencies](https://miraclemint-web-miracle-mint.vercel.app/partners/)
