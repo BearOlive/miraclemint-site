@@ -208,3 +208,29 @@ html, body { overflow-x: clip; }
 @media (max-width: 820px) {
   #app section div[style*="grid-template-columns: 220px 1fr"] > img { width: 190px !important; height: auto !important; margin: 0 auto !important; justify-self: center; }
 }
+@media (max-width: 820px) {
+  /* photo collages in heroes: keep one photo, not a tall stack */
+  #app div[style*="position: relative; height: 5"] > *:has(img):not(:first-child):not(:has([style*="font-size: 2"])),
+  #app div[style*="position: relative; height: 6"] > *:has(img):not(:first-child):not(:has([style*="font-size: 2"])) { display: none !important; }
+  #app div[style*="position: relative; height: 5"] > *:has(img), #app div[style*="position: relative; height: 6"] > *:has(img) { width: 100% !important; height: 240px !important; max-height: 240px; overflow: hidden; }
+  /* step-by-step loops: arrows between cards point down */
+  #app span[aria-hidden="true"][style*="align-self: center"][style*="font-size: 20px"] { flex: 1 1 100% !important; text-align: center; line-height: 1; transform: rotate(90deg); width: 20px; flex: none !important; margin: -2px auto !important; }
+  #app div[style*="flex-wrap: wrap"] > div[style*="flex: 1 1 200px"] { flex: 1 1 100% !important; }
+  /* partner logo walls: two per row */
+  #app section[data-partners] div[style*="grid-template-columns: repeat"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 1100px) {
+  /* menu: the main links, then the eligibility button, then Beyond R&D and Log in, quieter */
+  .mm-row.open .mm-fold > * { order: 1; }
+  .mm-row.open .mm-fold > a[style*="background: #425F4F"], .mm-row.open > a.mm-fold[style*="background: #425F4F"] { order: 2; }
+  .mm-row.open .mm-fold > details:has(summary.beyond) { order: 3; margin-top: 10px; }
+  .mm-row.open .mm-fold > div:has(> button) { order: 4; }
+  .mm-row.open summary.beyond, .mm-row.open .mm-fold > div:has(> button) > button { font-size: 14.5px !important; }
+}
+@media (max-width: 820px) {
+  /* hero photo mosaics (one big photo + two small): stay a compact mosaic */
+  #app div[style*="grid-template-rows: 1fr 1fr"]:not(.mm-wide *) { grid-template-columns: 1.3fr 1fr !important; height: 300px !important; flex-basis: auto !important; }
+  #app div[style*="grid-template-rows: 1fr 1fr"] > * { min-height: 0 !important; height: 100% !important; }
+  #app div[style*="grid-template-rows: 1fr 1fr"] > div [style*="font-size: 2"] { font-size: 17px !important; }
+  #app div[style*="grid-template-rows: 1fr 1fr"] > div span { font-size: 10px !important; }
+}
