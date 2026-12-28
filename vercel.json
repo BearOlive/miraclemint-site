@@ -434,16 +434,6 @@
       "permanent": false
     },
     {
-      "source": "/industries/:path*",
-      "destination": "/client-stories/",
-      "permanent": false
-    },
-    {
-      "source": "/industries/:path*/",
-      "destination": "/client-stories/",
-      "permanent": false
-    },
-    {
       "source": "/partners/accountants",
       "destination": "/partners/",
       "permanent": false
@@ -495,12 +485,12 @@
     },
     {
       "source": "/rd-tax-incentive/industries",
-      "destination": "/client-stories/",
+      "destination": "/industries/",
       "permanent": false
     },
     {
       "source": "/rd-tax-incentive/industries/",
-      "destination": "/client-stories/",
+      "destination": "/industries/",
       "permanent": false
     },
     {
