@@ -1,5 +1,7 @@
-# miraclemint-site
+# MiracleMint website 3.0, review version
 
-Built from the MiracleMint Claude Design canvas by /home/claude/web/build.py.
-Static site: plain HTML pages, a small runtime (runtime.js) and a phone layer (mobile.css/js).
-Pushing to main deploys on Vercel.
+Branch v3. The current site stays on main.
+
+New pages: /, /rd-tax-incentive/, /profit/, /tax/, /platform/, /client-stories/, /blog/, /learn/, /about/, /careers/, /pricing/, /questions/, /cash-back-check/, /profit-check/, /contact/. Other folders are from the current site.
+
+Forms do not send yet.
