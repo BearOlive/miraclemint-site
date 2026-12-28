@@ -19,7 +19,17 @@
       "permanent": true
     },
     {
+      "source": "/privacy-policy/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
       "source": "/terms-conditions",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-conditions/",
       "destination": "/terms/",
       "permanent": true
     },
@@ -29,7 +39,17 @@
       "permanent": true
     },
     {
+      "source": "/cookies-policy/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
       "source": "/case-study/how-mavadors-secured-144-000-in-r-d-offsets-through-seamless-collaboration",
+      "destination": "/client-stories/mavadoors/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-mavadors-secured-144-000-in-r-d-offsets-through-seamless-collaboration/",
       "destination": "/client-stories/mavadoors/",
       "permanent": false
     },
@@ -39,7 +59,17 @@
       "permanent": false
     },
     {
+      "source": "/case-study/how-advvy-secured-61-000-in-r-d-offsets-while-building-a-trusted-partnership-for-growth/",
+      "destination": "/client-stories/advvy/",
+      "permanent": false
+    },
+    {
       "source": "/case-study/how-caresquare-turned-r-d-into-37-000-of-cashflow-to-grow-its-ai-healthtech-venture",
+      "destination": "/client-stories/caresquare/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-caresquare-turned-r-d-into-37-000-of-cashflow-to-grow-its-ai-healthtech-venture/",
       "destination": "/client-stories/caresquare/",
       "permanent": false
     },
@@ -49,7 +79,17 @@
       "permanent": false
     },
     {
+      "source": "/case-study/how-impact-driven-fintech-startup-lend4good-unlocks-65-000-r-d-refund-to-accelerate-growth/",
+      "destination": "/client-stories/lendforgood/",
+      "permanent": false
+    },
+    {
       "source": "/case-study/why-tagspace-left-deloitte-for-miraclemint-to-secure-115-000-in-r-d-offsets-and-a-95-000-loan-advance",
+      "destination": "/client-stories/tagspace/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/why-tagspace-left-deloitte-for-miraclemint-to-secure-115-000-in-r-d-offsets-and-a-95-000-loan-advance/",
       "destination": "/client-stories/tagspace/",
       "permanent": false
     },
@@ -59,7 +99,17 @@
       "permanent": false
     },
     {
+      "source": "/case-study/how-truth-and-dare-funded-their-mental-health-app-with-163k-in-r-d-offsets/",
+      "destination": "/client-stories/truth-and-dare/",
+      "permanent": false
+    },
+    {
       "source": "/case-study/how-eux-digital-maximised-43-5-r-d-returns-secured-refunds-for-3-years",
+      "destination": "/client-stories/eux-digital/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-eux-digital-maximised-43-5-r-d-returns-secured-refunds-for-3-years/",
       "destination": "/client-stories/eux-digital/",
       "permanent": false
     },
@@ -69,7 +119,17 @@
       "permanent": false
     },
     {
+      "source": "/case-study/how-microtech-solutions-reduced-r-d-tax-administration-from-weeks-to-hours/",
+      "destination": "/client-stories/microtech/",
+      "permanent": false
+    },
+    {
       "source": "/case-study/how-agri-tech-hivekeepers-claimed-100-000-in-r-d-expenditure-while-saving-invaluable-founder-time",
+      "destination": "/client-stories/hivekeepers/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-agri-tech-hivekeepers-claimed-100-000-in-r-d-expenditure-while-saving-invaluable-founder-time/",
       "destination": "/client-stories/hivekeepers/",
       "permanent": false
     },
@@ -79,7 +139,17 @@
       "permanent": false
     },
     {
+      "source": "/case-study/how-continuum-labs-discovered-40-000-in-r-d-tax-incentive-tax-benefits/",
+      "destination": "/client-stories/continuum-labs/",
+      "permanent": false
+    },
+    {
       "source": "/case-study/:slug",
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/:slug/",
       "destination": "/client-stories/",
       "permanent": false
     },
@@ -89,7 +159,17 @@
       "permanent": false
     },
     {
+      "source": "/success-stories/mavadoors/",
+      "destination": "/client-stories/mavadoors/",
+      "permanent": false
+    },
+    {
       "source": "/success-stories/advvy",
+      "destination": "/client-stories/advvy/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/advvy/",
       "destination": "/client-stories/advvy/",
       "permanent": false
     },
@@ -99,7 +179,17 @@
       "permanent": false
     },
     {
+      "source": "/success-stories/caresquare/",
+      "destination": "/client-stories/caresquare/",
+      "permanent": false
+    },
+    {
       "source": "/success-stories/lendforgood",
+      "destination": "/client-stories/lendforgood/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/lendforgood/",
       "destination": "/client-stories/lendforgood/",
       "permanent": false
     },
@@ -109,7 +199,17 @@
       "permanent": false
     },
     {
+      "source": "/success-stories/tagspace/",
+      "destination": "/client-stories/tagspace/",
+      "permanent": false
+    },
+    {
       "source": "/success-stories/truth-and-dare",
+      "destination": "/client-stories/truth-and-dare/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/truth-and-dare/",
       "destination": "/client-stories/truth-and-dare/",
       "permanent": false
     },
@@ -119,7 +219,17 @@
       "permanent": false
     },
     {
+      "source": "/success-stories/eux-digital/",
+      "destination": "/client-stories/eux-digital/",
+      "permanent": false
+    },
+    {
       "source": "/success-stories/microtech",
+      "destination": "/client-stories/microtech/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/microtech/",
       "destination": "/client-stories/microtech/",
       "permanent": false
     },
@@ -129,7 +239,17 @@
       "permanent": false
     },
     {
+      "source": "/success-stories/hivekeepers/",
+      "destination": "/client-stories/hivekeepers/",
+      "permanent": false
+    },
+    {
       "source": "/success-stories/continuum-labs",
+      "destination": "/client-stories/continuum-labs/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/continuum-labs/",
       "destination": "/client-stories/continuum-labs/",
       "permanent": false
     },
@@ -139,7 +259,17 @@
       "permanent": false
     },
     {
+      "source": "/success-stories/:path*/",
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
       "source": "/customer-stories",
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
+      "source": "/customer-stories/",
       "destination": "/client-stories/",
       "permanent": false
     },
@@ -149,7 +279,17 @@
       "permanent": false
     },
     {
+      "source": "/r-and-d-tax-incentive/",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
       "source": "/about-us",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/about-us/",
       "destination": "/about/",
       "permanent": false
     },
@@ -159,7 +299,17 @@
       "permanent": false
     },
     {
+      "source": "/book/",
+      "destination": "/contact/",
+      "permanent": false
+    },
+    {
       "source": "/claim-r-d-expenditure",
+      "destination": "/cash-back-check/",
+      "permanent": false
+    },
+    {
+      "source": "/claim-r-d-expenditure/",
       "destination": "/cash-back-check/",
       "permanent": false
     },
@@ -169,7 +319,17 @@
       "permanent": false
     },
     {
+      "source": "/eligibility/",
+      "destination": "/cash-back-check/",
+      "permanent": false
+    },
+    {
       "source": "/accounting",
+      "destination": "/tax/",
+      "permanent": false
+    },
+    {
+      "source": "/accounting/",
       "destination": "/tax/",
       "permanent": false
     },
@@ -179,7 +339,17 @@
       "permanent": false
     },
     {
+      "source": "/bookkeeping/",
+      "destination": "/tax/books/",
+      "permanent": false
+    },
+    {
       "source": "/cfo-as-a-service",
+      "destination": "/profit/cfo/",
+      "permanent": false
+    },
+    {
+      "source": "/cfo-as-a-service/",
       "destination": "/profit/cfo/",
       "permanent": false
     },
@@ -189,7 +359,17 @@
       "permanent": false
     },
     {
+      "source": "/finance/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/wealth",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wealth/",
       "destination": "/",
       "permanent": false
     },
@@ -199,7 +379,17 @@
       "permanent": false
     },
     {
+      "source": "/faq/",
+      "destination": "/questions/",
+      "permanent": false
+    },
+    {
       "source": "/press",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/press/",
       "destination": "/about/",
       "permanent": false
     },
@@ -209,7 +399,17 @@
       "permanent": false
     },
     {
+      "source": "/reports/",
+      "destination": "/learn/",
+      "permanent": false
+    },
+    {
       "source": "/series",
+      "destination": "/learn/",
+      "permanent": false
+    },
+    {
+      "source": "/series/",
       "destination": "/learn/",
       "permanent": false
     },
@@ -219,7 +419,17 @@
       "permanent": false
     },
     {
+      "source": "/tools/",
+      "destination": "/learn/",
+      "permanent": false
+    },
+    {
       "source": "/resources/:path*",
+      "destination": "/learn/",
+      "permanent": false
+    },
+    {
+      "source": "/resources/:path*/",
       "destination": "/learn/",
       "permanent": false
     },
@@ -229,7 +439,17 @@
       "permanent": false
     },
     {
+      "source": "/industries/:path*/",
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
       "source": "/partners/accountants",
+      "destination": "/partners/",
+      "permanent": false
+    },
+    {
+      "source": "/partners/accountants/",
       "destination": "/partners/",
       "permanent": false
     },
@@ -239,7 +459,17 @@
       "permanent": false
     },
     {
+      "source": "/partners/apply/",
+      "destination": "/partners/",
+      "permanent": false
+    },
+    {
       "source": "/partners/engineering",
+      "destination": "/partners/",
+      "permanent": false
+    },
+    {
+      "source": "/partners/engineering/",
       "destination": "/partners/",
       "permanent": false
     },
@@ -249,7 +479,17 @@
       "permanent": false
     },
     {
+      "source": "/partners/software-agencies/",
+      "destination": "/partners/",
+      "permanent": false
+    },
+    {
       "source": "/rd-tax-incentive/how-to-apply",
+      "destination": "/rd-tax-incentive/claim/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/how-to-apply/",
       "destination": "/rd-tax-incentive/claim/",
       "permanent": false
     },
@@ -259,7 +499,17 @@
       "permanent": false
     },
     {
+      "source": "/rd-tax-incentive/industries/",
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
       "source": "/rd-tax-incentive/key-dates",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/key-dates/",
       "destination": "/rd-tax-incentive/",
       "permanent": false
     },
@@ -269,7 +519,17 @@
       "permanent": false
     },
     {
+      "source": "/rd-tax-incentive/what-counts/",
+      "destination": "/blog/what-counts/",
+      "permanent": false
+    },
+    {
       "source": "/solutions/audit",
+      "destination": "/rd-tax-incentive/protect/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/audit/",
       "destination": "/rd-tax-incentive/protect/",
       "permanent": false
     },
@@ -279,7 +539,17 @@
       "permanent": false
     },
     {
+      "source": "/solutions/financing/",
+      "destination": "/rd-tax-incentive/early/",
+      "permanent": false
+    },
+    {
       "source": "/solutions/done-for-you",
+      "destination": "/rd-tax-incentive/claim/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/done-for-you/",
       "destination": "/rd-tax-incentive/claim/",
       "permanent": false
     },
@@ -289,7 +559,17 @@
       "permanent": false
     },
     {
+      "source": "/solutions/review-lodge/",
+      "destination": "/rd-tax-incentive/claim/",
+      "permanent": false
+    },
+    {
       "source": "/solutions/deep-dive",
+      "destination": "/rd-tax-incentive/plan/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/deep-dive/",
       "destination": "/rd-tax-incentive/plan/",
       "permanent": false
     },
@@ -299,7 +579,17 @@
       "permanent": false
     },
     {
+      "source": "/solutions/tax-books/",
+      "destination": "/tax/books/",
+      "permanent": false
+    },
+    {
       "source": "/solutions/tax-planning",
+      "destination": "/rd-tax-incentive/plan/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/tax-planning/",
       "destination": "/rd-tax-incentive/plan/",
       "permanent": false
     },
@@ -309,7 +599,17 @@
       "permanent": false
     },
     {
+      "source": "/solutions/:path*/",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
       "source": "/login",
+      "destination": "/platform/",
+      "permanent": false
+    },
+    {
+      "source": "/login/",
       "destination": "/platform/",
       "permanent": false
     }
