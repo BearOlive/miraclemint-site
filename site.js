@@ -9,7 +9,7 @@
   var t;function say(s){var e=document.getElementById('tst');e.textContent=s;e.classList.add('on');clearTimeout(t);t=setTimeout(function(){e.classList.remove('on')},2600);}
   function menu(on){var m=document.getElementById('mnu');if(!m)return;m.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';if(on){var b=m.querySelector('button');b&&b.focus();}}
   // the film plays in its own frame
-  document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-film]');if(!f)return;var v=document.createElement('video');v.src='/video/it-pays-to-try.mp4';v.controls=v.autoplay=v.playsInline=true;v.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#101010';var d=document.createElement('div');d.className=f.className;d.style.cssText=f.style.cssText;d.appendChild(v);f.replaceWith(d);say('Stand-in film. Yours with Bear goes here.');});
+  document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-film]');if(!f)return;var v=document.createElement('video');v.src='/video/'+f.getAttribute('data-film')+'.mp4';v.controls=v.autoplay=v.playsInline=true;v.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#101010';var d=document.createElement('div');d.className=f.className;d.style.cssText=f.style.cssText;d.appendChild(v);f.replaceWith(d);say(document.documentElement.lang.slice(0,2)=='fr'?'Brouillon, sans le son.':'Draft film, no sound yet.');});
   // movement while scrolling: layers at different speeds, words that light up, cards that rise once
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     var big=innerWidth>760;
@@ -19,6 +19,18 @@
     var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;mv();});}},{passive:true});mv();
     var io=new IntersectionObserver(function(L){L.forEach(function(n){if(n.isIntersecting){io.unobserve(n.target);if(n.boundingClientRect.top>innerHeight*.5)n.target.animate([{opacity:0,translate:'0 60px'},{opacity:1,translate:'0 0'}],{duration:750,easing:'cubic-bezier(.2,.8,.2,1)'});}});},{threshold:.06});
     document.querySelectorAll('#app h2,#app [style*="border-radius: 28px"],#app [style*="border-radius: 32px"],#app [style*="border-radius: 36px"],#app [style*="border-radius: 22px"]').forEach(function(e){if(!e.closest('.stk,.hm,.vf')&&!e.parentElement.closest('[data-in]')){e.setAttribute('data-in','');io.observe(e);}});
+  }
+  // the falcon leaves the painting and flies down the About page, behind the words
+  if(/^\/about\/?$/.test(location.pathname)&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var root=[].slice.call(document.querySelectorAll('#app div')).filter(function(e){return e.offsetHeight>3000&&getComputedStyle(e).backgroundColor!='rgba(0, 0, 0, 0)'})[0],gal=document.querySelector('.galf');
+    if(root&&gal){root.style.position='relative';root.style.isolation='isolate';root.style.overflow='clip';
+      var bd=document.createElement('img');bd.src='/img/falcon.webp';bd.alt='';bd.setAttribute('aria-hidden','true');bd.className='bird';root.insertBefore(bd,root.firstChild);
+      var HS={},pts=[],cur=null,dir=1,ph;[].slice.call(root.querySelectorAll('h1,h2')).forEach(function(e){HS[e.textContent.trim().slice(0,8)]=e});
+      var lay=function(){ph=innerWidth<=760;var z=root.getBoundingClientRect().width/root.offsetWidth||1,R=root.getBoundingClientRect(),W=root.offsetWidth,g=gal.getBoundingClientRect(),m=(W-1440)/2,L=[[ph?W*.55:W/2+260,(g.top-R.top)/z+g.height/z*.4]];
+        [['Why Mira',90,250,W-118,-128],['Nurtured',1080,-60,W-125,-120],['Meet the',620,-60,W-130,-62],['People w',760,-60,W-130,-62],['Tell us ',70,-30,W/2-50,-112]].forEach(function(q){var e=HS[q[0]];if(e)L.push([ph?q[3]:m+q[1],(e.getBoundingClientRect().top-R.top)/z+(ph?q[4]:q[2])]);});pts=L;};
+      var want=function(){var R=root.getBoundingClientRect(),z=R.width/root.offsetWidth||1,s=-R.top/z,H=innerHeight/z,i,a,b,A,B,k;for(i=0;i<pts.length-1;i++){a=pts[i];b=pts[i+1];A=a[1]-H*(i?.34:.5);B=Math.max(A+80,b[1]-H*.56);if(s<=A)return [a[0],a[1],0];if(s<B){k=(s-A)/(B-A);k=k*k*(3-2*k);return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-Math.sin(k*Math.PI)*60,b[0]-a[0]];}}return pts[i].concat(0);};
+      var fr=function(t){var w=want();if(!cur)cur=[w[0],w[1]];var dx=w[0]-cur[0],dy=w[1]-cur[1];cur[0]+=dx*.07;cur[1]+=dy*.09;if(Math.abs(dx)>14)dir=dx>0?-1:1;var sp=Math.min(1,(Math.abs(dx)+Math.abs(dy))/160),fl=Math.sin(t/(sp>.15?85:420));bd.style.transform='translate('+cur[0].toFixed(1)+'px,'+(cur[1]+fl*(sp>.15?5:6)).toFixed(1)+'px) scaleX('+dir+') rotate('+(sp*-9).toFixed(1)+'deg) scaleY('+(1-sp*.16*(fl+1)/2).toFixed(3)+')';requestAnimationFrame(fr);};
+      lay();addEventListener('resize',lay);addEventListener('load',lay);setTimeout(lay,900);requestAnimationFrame(fr);}
   }
   // It pays to ask: ready-made questions and answers. No typing box until a real one is connected.
   var A=[
