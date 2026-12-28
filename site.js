@@ -1,13 +1,25 @@
 (function(){
   // Pages are drawn at 1440 wide. Bigger and smaller desktops scale to fit; phones show the full page width.
-  function fit(){var w=document.documentElement.clientWidth,r=document.documentElement.style,phone=document.body.dataset.w=='phone',z=phone?Math.min(1.1,w/390):Math.min(1,w/1440),W=w/z;
-    r.setProperty('--g',Math.max(100,W/2-620)+'px');r.setProperty('--s',Math.max(1,W/1440));
+  function fit(){var w=document.documentElement.clientWidth,r=document.documentElement.style,phone=document.body.dataset.w=='phone',z=phone?Math.min(1.1,w/390):w<=760?1:Math.min(1,w/1440),W=w/z;
+    r.setProperty('--g',(w<=760?20:Math.max(100,W/2-620))+'px');r.setProperty('--s',Math.max(1,W/1440));
     ['app','mnu'].forEach(function(i){var e=document.getElementById(i);if(!e)return;var t=i=='mnu'?e.firstElementChild:e;if(t)t.style.zoom=z;});
     document.querySelectorAll('svg[data-full]').forEach(function(s){if(s.closest('.art'))return;s.style.transform='scale('+Math.max(1,W/1440)+')';s.style.transformOrigin='0 0';});}
   addEventListener('resize',fit);fit();
   var see=new URLSearchParams(location.search).get('see');if(see)setTimeout(function(){var b=[].slice.call(document.querySelectorAll('#app button')).filter(function(b){return b.textContent.trim()==see})[0];if(b){b.click();var y=[].slice.call(document.querySelectorAll('#app button')).filter(function(b){return b.textContent.trim()==see})[0];if(y)scrollTo(0,y.getBoundingClientRect().top+scrollY-40);}},60);
   var t;function say(s){var e=document.getElementById('tst');e.textContent=s;e.classList.add('on');clearTimeout(t);t=setTimeout(function(){e.classList.remove('on')},2600);}
   function menu(on){var m=document.getElementById('mnu');if(!m)return;m.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';if(on){var b=m.querySelector('button');b&&b.focus();}}
+  // the film plays in its own frame
+  document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-film]');if(!f)return;var v=document.createElement('video');v.src='/video/it-pays-to-try.mp4';v.controls=v.autoplay=v.playsInline=true;v.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#101010';var d=document.createElement('div');d.className=f.className;d.style.cssText=f.style.cssText;d.appendChild(v);f.replaceWith(d);say('Stand-in film. Yours with Bear goes here.');});
+  // movement while scrolling: layers at different speeds, words that light up, cards that rise once
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var big=innerWidth>760;
+    document.querySelectorAll('[data-words]').forEach(function(p){p.innerHTML=p.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');});
+    var mv=function(){var y=scrollY,H=innerHeight;if(big)document.querySelectorAll('[data-px]').forEach(function(e){e.style.translate='0 '+(Math.min(y,1400)*e.dataset.px).toFixed(1)+'px';});
+      document.querySelectorAll('[data-words]').forEach(function(p){var r=p.getBoundingClientRect(),k=(H*.85-r.top)/(H*.5+r.height*.5),S=p.children;for(var i=0;i<S.length;i++)S[i].style.opacity=Math.max(.16,Math.min(1,k*S.length-i));});};
+    var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;mv();});}},{passive:true});mv();
+    var io=new IntersectionObserver(function(L){L.forEach(function(n){if(n.isIntersecting){io.unobserve(n.target);if(n.boundingClientRect.top>innerHeight*.5)n.target.animate([{opacity:0,translate:'0 60px'},{opacity:1,translate:'0 0'}],{duration:750,easing:'cubic-bezier(.2,.8,.2,1)'});}});},{threshold:.06});
+    document.querySelectorAll('#app h2,#app [style*="border-radius: 28px"],#app [style*="border-radius: 32px"],#app [style*="border-radius: 36px"],#app [style*="border-radius: 22px"]').forEach(function(e){if(!e.closest('.stk,.hm,.vf')&&!e.parentElement.closest('[data-in]')){e.setAttribute('data-in','');io.observe(e);}});
+  }
   // It pays to ask: ready-made questions and answers. No typing box until a real one is connected.
   var A=[
    ['Am I eligible?','Let’s see. Did you try to make something new, without knowing if it would work?',[1,2,3]],
