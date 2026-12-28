@@ -29,119 +29,289 @@
       "permanent": true
     },
     {
-      "source": "/r-and-d-tax-incentive",
-      "destination": "/rd-tax-incentive/",
-      "permanent": true
+      "source": "/case-study/how-mavadors-secured-144-000-in-r-d-offsets-through-seamless-collaboration",
+      "destination": "/client-stories/mavadoors/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-advvy-secured-61-000-in-r-d-offsets-while-building-a-trusted-partnership-for-growth",
+      "destination": "/client-stories/advvy/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-caresquare-turned-r-d-into-37-000-of-cashflow-to-grow-its-ai-healthtech-venture",
+      "destination": "/client-stories/caresquare/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-impact-driven-fintech-startup-lend4good-unlocks-65-000-r-d-refund-to-accelerate-growth",
+      "destination": "/client-stories/lendforgood/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/why-tagspace-left-deloitte-for-miraclemint-to-secure-115-000-in-r-d-offsets-and-a-95-000-loan-advance",
+      "destination": "/client-stories/tagspace/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-truth-and-dare-funded-their-mental-health-app-with-163k-in-r-d-offsets",
+      "destination": "/client-stories/truth-and-dare/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-eux-digital-maximised-43-5-r-d-returns-secured-refunds-for-3-years",
+      "destination": "/client-stories/eux-digital/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-microtech-solutions-reduced-r-d-tax-administration-from-weeks-to-hours",
+      "destination": "/client-stories/microtech/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-agri-tech-hivekeepers-claimed-100-000-in-r-d-expenditure-while-saving-invaluable-founder-time",
+      "destination": "/client-stories/hivekeepers/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/how-continuum-labs-discovered-40-000-in-r-d-tax-incentive-tax-benefits",
+      "destination": "/client-stories/continuum-labs/",
+      "permanent": false
+    },
+    {
+      "source": "/case-study/:slug",
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/mavadoors",
+      "destination": "/client-stories/mavadoors/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/advvy",
+      "destination": "/client-stories/advvy/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/caresquare",
+      "destination": "/client-stories/caresquare/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/lendforgood",
+      "destination": "/client-stories/lendforgood/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/tagspace",
+      "destination": "/client-stories/tagspace/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/truth-and-dare",
+      "destination": "/client-stories/truth-and-dare/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/eux-digital",
+      "destination": "/client-stories/eux-digital/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/microtech",
+      "destination": "/client-stories/microtech/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/hivekeepers",
+      "destination": "/client-stories/hivekeepers/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/continuum-labs",
+      "destination": "/client-stories/continuum-labs/",
+      "permanent": false
+    },
+    {
+      "source": "/success-stories/:path*",
+      "destination": "/client-stories/",
+      "permanent": false
     },
     {
       "source": "/customer-stories",
-      "destination": "/success-stories/",
-      "permanent": true
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
+      "source": "/r-and-d-tax-incentive",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
     },
     {
       "source": "/about-us",
       "destination": "/about/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/book",
-      "destination": "/eligibility/?go=book",
-      "permanent": true
+      "destination": "/contact/",
+      "permanent": false
     },
     {
       "source": "/claim-r-d-expenditure",
-      "destination": "/eligibility/",
-      "permanent": true
+      "destination": "/cash-back-check/",
+      "permanent": false
     },
     {
-      "source": "/tax",
-      "destination": "/accounting/",
-      "permanent": true
+      "source": "/eligibility",
+      "destination": "/cash-back-check/",
+      "permanent": false
+    },
+    {
+      "source": "/accounting",
+      "destination": "/tax/",
+      "permanent": false
     },
     {
       "source": "/bookkeeping",
-      "destination": "/accounting/",
-      "permanent": true
+      "destination": "/tax/books/",
+      "permanent": false
     },
     {
       "source": "/cfo-as-a-service",
-      "destination": "/profit/",
-      "permanent": true
+      "destination": "/profit/cfo/",
+      "permanent": false
     },
     {
-      "source": "/resources/founders-guide",
-      "destination": "/resources/rd-guide/",
-      "permanent": true
+      "source": "/finance",
+      "destination": "/",
+      "permanent": false
     },
     {
-      "source": "/resources/record-keeping",
-      "destination": "/resources/experiment-log/",
-      "permanent": true
+      "source": "/wealth",
+      "destination": "/",
+      "permanent": false
     },
     {
-      "source": "/resources/tax-compliance-calendar",
-      "destination": "/rd-tax-incentive/key-dates/",
-      "permanent": true
+      "source": "/faq",
+      "destination": "/questions/",
+      "permanent": false
     },
     {
-      "source": "/resources/solution-guide",
-      "destination": "/solutions/",
-      "permanent": true
+      "source": "/press",
+      "destination": "/about/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-mavadors-secured-144-000-in-r-d-offsets-through-seamless-collaboration",
-      "destination": "/success-stories/mavadoors/",
-      "permanent": true
+      "source": "/reports",
+      "destination": "/learn/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-advvy-secured-61-000-in-r-d-offsets-while-building-a-trusted-partnership-for-growth",
-      "destination": "/success-stories/advvy/",
-      "permanent": true
+      "source": "/series",
+      "destination": "/learn/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-caresquare-turned-r-d-into-37-000-of-cashflow-to-grow-its-ai-healthtech-venture",
-      "destination": "/success-stories/caresquare/",
-      "permanent": true
+      "source": "/tools",
+      "destination": "/learn/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-impact-driven-fintech-startup-lend4good-unlocks-65-000-r-d-refund-to-accelerate-growth",
-      "destination": "/success-stories/lendforgood/",
-      "permanent": true
+      "source": "/resources/:path*",
+      "destination": "/learn/",
+      "permanent": false
     },
     {
-      "source": "/case-study/why-tagspace-left-deloitte-for-miraclemint-to-secure-115-000-in-r-d-offsets-and-a-95-000-loan-advance",
-      "destination": "/success-stories/tagspace/",
-      "permanent": true
+      "source": "/industries/:path*",
+      "destination": "/client-stories/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-truth-and-dare-funded-their-mental-health-app-with-163k-in-r-d-offsets",
-      "destination": "/success-stories/truth-and-dare/",
-      "permanent": true
+      "source": "/partners/accountants",
+      "destination": "/partners/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-eux-digital-maximised-43-5-r-d-returns-secured-refunds-for-3-years",
-      "destination": "/success-stories/eux-digital/",
-      "permanent": true
+      "source": "/partners/apply",
+      "destination": "/partners/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-microtech-solutions-reduced-r-d-tax-administration-from-weeks-to-hours",
-      "destination": "/success-stories/microtech/",
-      "permanent": true
+      "source": "/partners/engineering",
+      "destination": "/partners/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-agri-tech-hivekeepers-claimed-100-000-in-r-d-expenditure-while-saving-invaluable-founder-time",
-      "destination": "/success-stories/hivekeepers/",
-      "permanent": true
+      "source": "/partners/software-agencies",
+      "destination": "/partners/",
+      "permanent": false
     },
     {
-      "source": "/case-study/how-continuum-labs-discovered-40-000-in-r-d-tax-incentive-tax-benefits",
-      "destination": "/success-stories/continuum-labs/",
-      "permanent": true
+      "source": "/rd-tax-incentive/how-to-apply",
+      "destination": "/rd-tax-incentive/claim/",
+      "permanent": false
     },
     {
-      "source": "/case-study/:slug",
-      "destination": "/success-stories/",
-      "permanent": true
+      "source": "/rd-tax-incentive/industries",
+      "destination": "/client-stories/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/key-dates",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/what-counts",
+      "destination": "/blog/what-counts/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/audit",
+      "destination": "/rd-tax-incentive/protect/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/financing",
+      "destination": "/rd-tax-incentive/early/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/done-for-you",
+      "destination": "/rd-tax-incentive/claim/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/review-lodge",
+      "destination": "/rd-tax-incentive/claim/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/deep-dive",
+      "destination": "/rd-tax-incentive/plan/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/tax-books",
+      "destination": "/tax/books/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/tax-planning",
+      "destination": "/rd-tax-incentive/plan/",
+      "permanent": false
+    },
+    {
+      "source": "/solutions/:path*",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/platform/",
+      "permanent": false
     }
   ]
 }
