@@ -14,7 +14,7 @@
   var t;function say(s){var e=document.getElementById('tst');e.textContent=s;e.classList.add('on');clearTimeout(t);t=setTimeout(function(){e.classList.remove('on')},2600);}
   function menu(on){var m=document.getElementById('mnu');if(!m)return;m.classList.toggle('on',on);document.body.style.overflow=on?'hidden':'';if(on){var b=m.querySelector('button');b&&b.focus();}}
   // the film plays in its own frame
-  document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-film]');if(!f)return;var v=document.createElement('video');v.src='/video/'+f.getAttribute('data-film')+'.mp4';v.controls=v.autoplay=v.playsInline=true;v.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#101010';var d=document.createElement('div');d.className=f.className;d.style.cssText=f.style.cssText;d.appendChild(v);f.replaceWith(d);say(document.documentElement.lang.slice(0,2)=='fr'?'Brouillon, sans le son.':'Draft film, no sound yet.');});
+  document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-film]');if(!f)return;var v=document.createElement('video');v.src='/video/'+f.getAttribute('data-film')+'.mp4';v.controls=v.autoplay=v.playsInline=true;v.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#101010';var d=document.createElement('div');d.className=f.className;d.style.cssText=f.style.cssText;d.appendChild(v);f.replaceWith(d);if(document.documentElement.lang.slice(0,2)=='fr')say('Brouillon, sans le son.');});
   // movement while scrolling: layers at different speeds, words that light up, cards that rise once
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     var big=innerWidth>760;
