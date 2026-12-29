@@ -21,6 +21,7 @@
   }
 
   function setup() {
+    if (document.querySelector('#app .hdr')) return; // the new header has its own menu
     tagBars();
     var nav = document.querySelector('#app nav');
     if (!nav) return;
