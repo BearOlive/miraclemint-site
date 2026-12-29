@@ -1,4 +1,14 @@
 (function(){
+  // Two domains: bearolive.com.au in English, bertrandoliveira.com in French (see middleware.js).
+  // A French page whose address has no /fr is on the French domain, so its links drop /fr too.
+  var FRH=document.documentElement.lang.slice(0,2)=='fr',CLEAN=FRH&&!/^\/fr(\/|$)/.test(location.pathname),FP=FRH&&!CLEAN?'/fr':'';
+  (function(){
+    if(CLEAN)document.querySelectorAll('a[href^="/fr/"]').forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('/fr/files/')!=0)a.setAttribute('href',h.slice(3));});
+    var live=/^www\.(bearolive\.com\.au|bertrandoliveira\.com)$/.test(location.hostname),as=/(^|; )site=(fr|en)/.test(document.cookie);
+    document.querySelectorAll('a.lng').forEach(function(a){var u=new URL(a.href),mm=false;try{mm=/[?&]from=mm/.test(location.search)||/miraclemint/.test(document.referrer)||sessionStorage.getItem('from-mm')}catch(e){}
+      if(live){if(mm)u.searchParams.set('from','mm');a.href=u.href;}
+      else a.href=as?u.pathname+'?site='+(FRH?'en':'fr'):(FRH?'':'/fr')+u.pathname;});
+  })();
   // Pages are drawn at 1440 wide. Bigger and smaller desktops scale to fit; phones show the full page width.
   function fit(){var w=document.documentElement.clientWidth,r=document.documentElement.style,phone=document.body.dataset.w=='phone',z=phone?Math.min(1.1,w/390):w<=760?1:Math.min(1,w/1440),W=w/z;
     r.setProperty('--g',(w<=760?20:Math.max(100,W/2-620))+'px');r.setProperty('--s',Math.max(1,W/1440));
@@ -7,8 +17,8 @@
   addEventListener('resize',fit);fit();
   var see=new URLSearchParams(location.search).get('see');if(see)setTimeout(function(){var b=[].slice.call(document.querySelectorAll('#app button')).filter(function(b){return b.textContent.trim()==see})[0];if(b){b.click();var y=[].slice.call(document.querySelectorAll('#app button')).filter(function(b){return b.textContent.trim()==see})[0];if(y)scrollTo(0,y.getBoundingClientRect().top+scrollY-40);}},60);
   // the bar that follows you: it comes in once the main button has scrolled away, so nothing is on screen twice
-  (function(){var h=document.querySelector('#app .hdr');if(!h)return;var bo=!!document.querySelector('#mnu.bo'),fr=document.documentElement.lang.slice(0,2)=='fr',go=bo?(fr?'/fr':'')+'/financial-score/':'/cash-back-check/',im=h.querySelector('img'),d=document.createElement('div');d.id='bar';d.className=bo?'bo':'mm';d.inert=true;
-    d.innerHTML='<a class="lg" href="'+(fr?'/fr/':'/')+'">'+(bo?'Bear Olive':'<img alt="" src="'+(im?im.getAttribute('src'):'')+'">MiracleMint')+'</a>'+(location.pathname.indexOf(go)==0?'':'<a class="go" href="'+go+'">'+(bo?(fr?'Votre score':'Get your score'):'Am I eligible?')+'</a>')+'<button type="button" data-menu="1" aria-label="'+(fr?'Ouvrir le menu':'Open the menu')+'">Menu<svg aria-hidden="true" width="20" height="12" viewBox="0 0 20 12"><path d="M0 2H20M0 10H20" stroke="currentColor" stroke-width="2.4"/></svg></button>';
+  (function(){var h=document.querySelector('#app .hdr');if(!h)return;var bo=!!document.querySelector('#mnu.bo'),fr=document.documentElement.lang.slice(0,2)=='fr',go=bo?FP+'/financial-score/':'/cash-back-check/',im=h.querySelector('img'),d=document.createElement('div');d.id='bar';d.className=bo?'bo':'mm';d.inert=true;
+    d.innerHTML='<a class="lg" href="'+FP+'/">'+(bo?'Bear Olive':'<img alt="" src="'+(im?im.getAttribute('src'):'')+'">MiracleMint')+'</a>'+(location.pathname.indexOf(go)==0?'':'<a class="go" href="'+go+'">'+(bo?(fr?'Votre score':'Get your score'):'Am I eligible?')+'</a>')+'<button type="button" data-menu="1" aria-label="'+(fr?'Ouvrir le menu':'Open the menu')+'">Menu<svg aria-hidden="true" width="20" height="12" viewBox="0 0 20 12"><path d="M0 2H20M0 10H20" stroke="currentColor" stroke-width="2.4"/></svg></button>';
     document.body.appendChild(d);if(innerWidth>760)document.querySelectorAll('.stk').forEach(function(e){if(/px$/.test(e.style.top))e.style.top=parseInt(e.style.top)+54+'px'});
     var was=null,nx=document.getElementById('next'),f=function(){var y=nx?nx.getBoundingClientRect().top:620-scrollY,on=was?y<150:y<(nx?72:60);document.querySelectorAll('.cue').forEach(function(c){c.classList.toggle('off',scrollY>160)});if(on===was)return;was=on;d.inert=!on;d.classList.toggle('on',on);document.body.classList.toggle('dn',on)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
   // back to where you were: from an industry page, and from Bear Olive to MiracleMint
