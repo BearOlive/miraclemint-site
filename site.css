@@ -92,3 +92,11 @@ body:has(.elg) #askb{opacity:1!important;pointer-events:auto!important}body:has(
 @media(max-width:760px){#mnu .mft{margin:0 22px!important;padding:22px 0 60px!important;flex-direction:column!important;align-items:flex-start!important}}
 @media(max-width:760px){#mnu a.mr{padding:18px 0!important;width:100%!important;box-sizing:border-box!important;grid-template-columns:minmax(0,1fr)!important}#mnu .mnu>div:nth-child(2)>div:last-child:not(.pn),#mnu .mnu>div:nth-child(2)>div:has(>a.mr){width:100%!important;justify-self:stretch!important}#mnu a.mr[href="/rd-tax-incentive/"]>span:first-child,#mnu a.mr[href="/profit/"]>span:first-child,#mnu a.mr[href="/tax/"]>span:first-child{font-size:50px!important;line-height:54px!important}#mnu a.mr>span:first-child{font-size:32px!important;line-height:38px!important}html body #mnu .mnu .mft{margin:0!important;padding:26px 14px 70px!important;border-top:0!important}#mnu .mft>div:first-child{gap:6px 22px!important;padding:0!important}#mnu .mft>div{padding:0!important;margin:0!important}
 #app .elg h1.pp{font-size:76px!important;line-height:80px!important}}
+
+/* one eligibility button, two sizes: thin still ring, no glow (30 Dec) */
+#bar:not(.bo) .go,#app .hm a[href^="/cash-back-check"],#app div[style*="0 30px 70px"] a[href^="/cash-back-check"]{animation:none;border-width:3px!important}
+#bar:not(.bo) .go::after,#app .hm a[href^="/cash-back-check"]::after,#app div[style*="0 30px 70px"] a[href^="/cash-back-check"]::after{display:none!important}
+#bar:not(.bo) .go:hover,#app .hm a[href^="/cash-back-check"]:hover,#app div[style*="0 30px 70px"] a[href^="/cash-back-check"]:hover{animation:gsp 6s linear infinite}
+#bar:not(.bo){padding:8px 8px 8px 26px}#bar:not(.bo) .go{box-sizing:border-box;height:44px;border-width:2px!important;padding:0 19px;font-size:16px;line-height:40px}
+@media(max-width:760px){#bar:not(.bo){padding:6px 6px 6px 16px}#bar:not(.bo) .go{height:38px;padding:0 14px;font-size:14px;line-height:34px}}
+@media(prefers-reduced-motion:reduce){#bar .go:hover,#app .hm a:hover{animation:none!important}}
