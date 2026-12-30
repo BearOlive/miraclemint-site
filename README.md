@@ -1,7 +1,10 @@
-# MiracleMint website 3.0, review version
+# MiracleMint website, draft v4
 
-Branch v3. The current site stays on main.
+For review. Not live. The version before this one is on branch v3.
 
-New pages: /, /rd-tax-incentive/, /profit/, /tax/, /platform/, /client-stories/, /blog/, /learn/, /about/, /careers/, /pricing/, /questions/, /cash-back-check/, /profit-check/, /contact/. Other folders are from the current site.
+- Plain HTML and CSS. No framework and no build step.
+- `css/` holds the look, `img/` the pictures, `app.js` the small script behind the checks, the pricing switch, the tools and the question search.
+- Forms don't send yet. They say so when you press the button.
+- Every page is hidden from Google (noindex).
 
-Forms do not send yet.
+Before it goes live: replace everything in [square brackets], connect the forms, and have the posts and guides checked.

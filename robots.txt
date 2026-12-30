@@ -1,3 +1,0 @@
-User-agent: *
-Disallow: /
-# Preview: not for indexing yet. Set "launch" for this site to true in domains.json at go-live.

@@ -14,34 +14,164 @@
   ],
   "redirects": [
     {
+      "source": "/contact",
+      "destination": "/check/",
+      "permanent": false
+    },
+    {
+      "source": "/contact/",
+      "destination": "/check/",
+      "permanent": false
+    },
+    {
+      "source": "/cash-back-check",
+      "destination": "/check/",
+      "permanent": false
+    },
+    {
+      "source": "/cash-back-check/",
+      "destination": "/check/",
+      "permanent": false
+    },
+    {
+      "source": "/profit-check",
+      "destination": "/check/profit/",
+      "permanent": false
+    },
+    {
+      "source": "/profit-check/",
+      "destination": "/check/profit/",
+      "permanent": false
+    },
+    {
+      "source": "/tax/books",
+      "destination": "/tax/",
+      "permanent": false
+    },
+    {
+      "source": "/tax/books/",
+      "destination": "/tax/",
+      "permanent": false
+    },
+    {
+      "source": "/profit/cfo",
+      "destination": "/profit/",
+      "permanent": false
+    },
+    {
+      "source": "/profit/cfo/",
+      "destination": "/profit/",
+      "permanent": false
+    },
+    {
+      "source": "/learn",
+      "destination": "/guides/",
+      "permanent": false
+    },
+    {
+      "source": "/learn/",
+      "destination": "/guides/",
+      "permanent": false
+    },
+    {
+      "source": "/industries",
+      "destination": "/questions/",
+      "permanent": false
+    },
+    {
+      "source": "/industries/",
+      "destination": "/questions/",
+      "permanent": false
+    },
+    {
+      "source": "/platform",
+      "destination": "/claim-risk-score/",
+      "permanent": false
+    },
+    {
+      "source": "/platform/",
+      "destination": "/claim-risk-score/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/what-counts",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/what-counts/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/claim",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/claim/",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/protect",
+      "destination": "/guides/rd-defence/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/protect/",
+      "destination": "/guides/rd-defence/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/early",
+      "destination": "/guides/rd-funding/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/early/",
+      "destination": "/guides/rd-funding/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/plan",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
+      "source": "/rd-tax-incentive/plan/",
+      "destination": "/rd-tax-incentive/",
+      "permanent": false
+    },
+    {
       "source": "/privacy-policy",
       "destination": "/privacy/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/privacy-policy/",
       "destination": "/privacy/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/terms-conditions",
       "destination": "/terms/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/terms-conditions/",
       "destination": "/terms/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/cookies-policy",
       "destination": "/privacy/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/cookies-policy/",
       "destination": "/privacy/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/case-study/how-mavadors-secured-144-000-in-r-d-offsets-through-seamless-collaboration",
@@ -295,32 +425,32 @@
     },
     {
       "source": "/book",
-      "destination": "/contact/",
+      "destination": "/check/",
       "permanent": false
     },
     {
       "source": "/book/",
-      "destination": "/contact/",
+      "destination": "/check/",
       "permanent": false
     },
     {
       "source": "/claim-r-d-expenditure",
-      "destination": "/cash-back-check/",
+      "destination": "/check/",
       "permanent": false
     },
     {
       "source": "/claim-r-d-expenditure/",
-      "destination": "/cash-back-check/",
+      "destination": "/check/",
       "permanent": false
     },
     {
       "source": "/eligibility",
-      "destination": "/cash-back-check/",
+      "destination": "/check/",
       "permanent": false
     },
     {
       "source": "/eligibility/",
-      "destination": "/cash-back-check/",
+      "destination": "/check/",
       "permanent": false
     },
     {
@@ -335,22 +465,22 @@
     },
     {
       "source": "/bookkeeping",
-      "destination": "/tax/books/",
+      "destination": "/tax/",
       "permanent": false
     },
     {
       "source": "/bookkeeping/",
-      "destination": "/tax/books/",
+      "destination": "/tax/",
       "permanent": false
     },
     {
       "source": "/cfo-as-a-service",
-      "destination": "/profit/cfo/",
+      "destination": "/profit/",
       "permanent": false
     },
     {
       "source": "/cfo-as-a-service/",
-      "destination": "/profit/cfo/",
+      "destination": "/profit/",
       "permanent": false
     },
     {
@@ -395,42 +525,32 @@
     },
     {
       "source": "/reports",
-      "destination": "/learn/",
+      "destination": "/guides/",
       "permanent": false
     },
     {
       "source": "/reports/",
-      "destination": "/learn/",
+      "destination": "/guides/",
       "permanent": false
     },
     {
       "source": "/series",
-      "destination": "/learn/",
+      "destination": "/guides/",
       "permanent": false
     },
     {
       "source": "/series/",
-      "destination": "/learn/",
-      "permanent": false
-    },
-    {
-      "source": "/tools",
-      "destination": "/learn/",
-      "permanent": false
-    },
-    {
-      "source": "/tools/",
-      "destination": "/learn/",
+      "destination": "/guides/",
       "permanent": false
     },
     {
       "source": "/resources/:path*",
-      "destination": "/learn/",
+      "destination": "/guides/",
       "permanent": false
     },
     {
       "source": "/resources/:path*/",
-      "destination": "/learn/",
+      "destination": "/guides/",
       "permanent": false
     },
     {
@@ -475,22 +595,22 @@
     },
     {
       "source": "/rd-tax-incentive/how-to-apply",
-      "destination": "/rd-tax-incentive/claim/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/rd-tax-incentive/how-to-apply/",
-      "destination": "/rd-tax-incentive/claim/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/rd-tax-incentive/industries",
-      "destination": "/industries/",
+      "destination": "/questions/",
       "permanent": false
     },
     {
       "source": "/rd-tax-incentive/industries/",
-      "destination": "/industries/",
+      "destination": "/questions/",
       "permanent": false
     },
     {
@@ -505,82 +625,82 @@
     },
     {
       "source": "/rd-tax-incentive/what-counts",
-      "destination": "/blog/what-counts/",
+      "destination": "/blog/",
       "permanent": false
     },
     {
       "source": "/rd-tax-incentive/what-counts/",
-      "destination": "/blog/what-counts/",
+      "destination": "/blog/",
       "permanent": false
     },
     {
       "source": "/solutions/audit",
-      "destination": "/rd-tax-incentive/protect/",
+      "destination": "/guides/rd-defence/",
       "permanent": false
     },
     {
       "source": "/solutions/audit/",
-      "destination": "/rd-tax-incentive/protect/",
+      "destination": "/guides/rd-defence/",
       "permanent": false
     },
     {
       "source": "/solutions/financing",
-      "destination": "/rd-tax-incentive/early/",
+      "destination": "/guides/rd-funding/",
       "permanent": false
     },
     {
       "source": "/solutions/financing/",
-      "destination": "/rd-tax-incentive/early/",
+      "destination": "/guides/rd-funding/",
       "permanent": false
     },
     {
       "source": "/solutions/done-for-you",
-      "destination": "/rd-tax-incentive/claim/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/solutions/done-for-you/",
-      "destination": "/rd-tax-incentive/claim/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/solutions/review-lodge",
-      "destination": "/rd-tax-incentive/claim/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/solutions/review-lodge/",
-      "destination": "/rd-tax-incentive/claim/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/solutions/deep-dive",
-      "destination": "/rd-tax-incentive/plan/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/solutions/deep-dive/",
-      "destination": "/rd-tax-incentive/plan/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/solutions/tax-books",
-      "destination": "/tax/books/",
+      "destination": "/tax/",
       "permanent": false
     },
     {
       "source": "/solutions/tax-books/",
-      "destination": "/tax/books/",
+      "destination": "/tax/",
       "permanent": false
     },
     {
       "source": "/solutions/tax-planning",
-      "destination": "/rd-tax-incentive/plan/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
       "source": "/solutions/tax-planning/",
-      "destination": "/rd-tax-incentive/plan/",
+      "destination": "/rd-tax-incentive/",
       "permanent": false
     },
     {
@@ -595,12 +715,12 @@
     },
     {
       "source": "/login",
-      "destination": "/platform/",
+      "destination": "/claim-risk-score/",
       "permanent": false
     },
     {
       "source": "/login/",
-      "destination": "/platform/",
+      "destination": "/claim-risk-score/",
       "permanent": false
     }
   ]
